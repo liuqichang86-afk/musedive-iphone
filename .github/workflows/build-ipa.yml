@@ -5,6 +5,13 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          ls /Applications | grep -i xcode
+          ls -d /Applications/Xcode*.app | sort -V | tail -1
+          sudo xcode-select -s $(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          xcodebuild -version
+          ls $(xcode-select -p)/Platforms/iPhoneOS.platform/Developer/SDKs/
       - name: Fetch pixel asset
         run: bash Scripts/fetch-muse-pixel.sh || true
       - name: Build unsigned
